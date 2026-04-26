@@ -1,6 +1,6 @@
-<p align="center">
+<!-- <p align="center">
   <img src="assets/banner.png" alt="Traffic Light Timing Optimizer" width="100%"/>
-</p>
+</p> -->
 
 <h1 align="center">🚦 Traffic Light Timing Optimizer</h1>
 
@@ -117,7 +117,7 @@ The model generalises well — a sub-second MAE means predictions are, on averag
 
 ```bash
 # Clone the repository
-git clone https://github.com/<your-username>/traffic-light-timing-optimizer.git
+git clone https://github.com/<Kairvin>/traffic-light-timing-optimizer.git
 cd traffic-light-timing-optimizer
 
 # Create & activate a virtual environment

@@ -1,6 +1,5 @@
 """
-Synthetic Traffic Data Generator
-================================
+
 Generates realistic intersection traffic data for training the
 traffic-light timing optimizer model.
 
@@ -9,10 +8,6 @@ intersection, with the "optimized_time" target representing the
 ideal green-light duration (in seconds) computed from a
 rule-based formula.
 
-Usage
------
-    python src/generate_data.py              # default: 20,000 rows
-    python src/generate_data.py --rows 50000 # custom size
 """
 
 import argparse
@@ -30,18 +25,16 @@ def compute_optimized_time(
     max_green: int = 30,
     rng: np.random.Generator | None = None,
 ) -> int:
-    """Rule-based formula that approximates a traffic-engineer's decision.
-
-    The base duration grows with vehicle count, heavy vehicles add extra
-    weight (≈ 1.5× a car), and a small lane-dependent offset plus noise
-    make the data realistic without being perfectly deterministic.
+    """duration grows with vehicle count, heavy vehicles add extra weight (≈ 1.5× a car)
+        also added a lane bias so that each lane doesn't get same time 
+        also added some randomness so that data isn't perfect.
     """
     if rng is None:
         rng = np.random.default_rng()
 
     base = n_cars + 1.5 * n_heavy
     lane_offset = {1: 2, 2: -1, 3: 0, 4: -3}.get(lane, 0)
-    noise = rng.integers(-3, 4)  # ±3 seconds of randomness
+    noise = rng.integers(-3, 4)
 
     raw = int(round(base + lane_offset + noise))
     return int(np.clip(raw, min_green, max_green))
